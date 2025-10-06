@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CPU Scheduling Visualizer Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Bar -->
+    <header>
+        <h1>🧠 CPU Scheduling Visualizer</h1>
+        <p>FCFS | SJF | Priority | Round Robin | MLFQ</p>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#algorithms-info">Algorithms</a></li>
+                <li><a href="#examples">Examples</a></li>
+                <li><a href="#calculator">Calculator</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Algorithm Information Section -->
+        <section id="algorithms-info" class="info-section">
+            <h2 class="section-title">CPU Scheduling Algorithms</h2>
+            <div class="algorithms-container">
+                <div class="algorithm-card glass-card">
+                    <h3>First Come First Serve (FCFS)</h3>
+                    <p>The simplest scheduling algorithm that executes processes in the order they arrive in the ready queue.</p>
+                    <div class="algorithm-details">
+                        <h4>Characteristics:</h4>
+                        <ul>
+                            <li>Non-preemptive algorithm</li>
+                            <li>Easy to implement</li>
+                            <li>Poor average waiting time</li>
+                            <li>Suffers from convoy effect</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="algorithm-card glass-card">
+                    <h3>Shortest Job First (SJF)</h3>
+                    <p>Selects the process with the smallest burst time to execute next.</p>
+                    <div class="algorithm-details">
+                        <h4>Characteristics:</h4>
+                        <ul>
+                            <li>Can be preemptive or non-preemptive</li>
+                            <li>Optimal average waiting time</li>
+                            <li>Starvation possible for longer processes</li>
+                            <li>Requires prediction of burst time</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="algorithm-card glass-card">
+                    <h3>Priority Scheduling</h3>
+                    <p>Assigns priority to each process and schedules based on priority.</p>
+                    <div class="algorithm-details">
+                        <h4>Characteristics:</h4>
+                        <ul>
+                            <li>Can be preemptive or non-preemptive</li>
+                            <li>Starvation possible for low priority processes</li>
+                            <li>Priority can be internal or external</li>
+                            <li>Aging can be used to prevent starvation</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="algorithm-card glass-card">
+                    <h3>Round Robin (RR)</h3>
+                    <p>Each process gets a small unit of CPU time (time quantum), and after this time has elapsed, the process is preempted.</p>
+                    <div class="algorithm-details">
+                        <h4>Characteristics:</h4>
+                        <ul>
+                            <li>Preemptive algorithm</li>
+                            <li>Fair allocation of CPU</li>
+                            <li>Good for time-sharing systems</li>
+                            <li>Performance depends on time quantum size</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="algorithm-card glass-card">
+                    <h3>Multilevel Feedback Queue (MLFQ)</h3>
+                    <p>Processes move between different priority queues based on their behavior and CPU burst characteristics.</p>
+                    <div class="algorithm-details">
+                        <h4>Characteristics:</h4>
+                        <ul>
+                            <li>Multiple levels of queues with different priorities</li>
+                            <li>Processes can move between queues</li>
+                            <li>Adaptive to different process types</li>
+                            <li>Complex implementation but flexible</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Examples Section -->
+        <section id="examples" class="info-section">
+            <h2 class="section-title">Algorithm Examples</h2>
+            <div class="examples-container">
+                <div class="example-card glass-card">
+                    <h3>FCFS Example</h3>
+                    <div class="example-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Process</th>
+                                    <th>Arrival Time</th>
+                                    <th>Burst Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>P1</td><td>0</td><td>5</td></tr>
+                                <tr><td>P2</td><td>1</td><td>3</td></tr>
+                                <tr><td>P3</td><td>2</td><td>8</td></tr>
+                                <tr><td>P4</td><td>3</td><td>2</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="example-gantt">
+                        <div class="mini-gantt">
+                            <div class="mini-process p1" style="width: 27%;">P1</div>
+                            <div class="mini-process p2" style="width: 17%;">P2</div>
+                            <div class="mini-process p3" style="width: 44%;">P3</div>
+                            <div class="mini-process p4" style="width: 12%;">P4</div>
+                        </div>
+                        <div class="mini-timeline">
+                            <span>0</span>
+                            <span>5</span>
+                            <span>8</span>
+                            <span>16</span>
+                            <span>18</span>
+                        </div>
+                    </div>
+                    <p>Average Waiting Time: 5.75</p>
+                </div>
+                
+                <div class="example-card glass-card">
+                    <h3>SJF Example</h3>
+                    <div class="example-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Process</th>
+                                    <th>Arrival Time</th>
+                                    <th>Burst Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>P1</td><td>0</td><td>5</td></tr>
+                                <tr><td>P2</td><td>1</td><td>3</td></tr>
+                                <tr><td>P3</td><td>2</td><td>8</td></tr>
+                                <tr><td>P4</td><td>3</td><td>2</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="example-gantt">
+                        <div class="mini-gantt">
+                            <div class="mini-process p1" style="width: 27%;">P1</div>
+                            <div class="mini-process p4" style="width: 12%;">P4</div>
+                            <div class="mini-process p2" style="width: 17%;">P2</div>
+                            <div class="mini-process p3" style="width: 44%;">P3</div>
+                        </div>
+                        <div class="mini-timeline">
+                            <span>0</span>
+                            <span>5</span>
+                            <span>7</span>
+                            <span>10</span>
+                            <span>18</span>
+                        </div>
+                    </div>
+                    <p>Average Waiting Time: 4.75</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator Section -->
+        <section id="calculator" class="calculator-section">
+            <h2 class="section-title">CPU Scheduling Calculator</h2>
+            <div class="container">
+                <!-- Left Column -->
+                <div class="column">
+                    <!-- Process Input Panel -->
+                    <div class="panel glass-card">
+                        <h2>Add Processes</h2>
+                        <div class="table-container">
+                            <table id="processTable">
+                                <thead>
+                                    <tr>
+                                        <th>PID</th>
+                                        <th>Arrival Time</th>
+                                        <th>Burst Time</th>
+                                        <th>Priority</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Process rows will be added here -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <button id="addProcessBtn" class="neon-btn">+ Add Process</button>
+                    </div>
+
+                    <!-- Algorithm Controls -->
+                    <div class="panel glass-card">
+                        <h2>Select Algorithm</h2>
+                        <div class="control-group">
+                            <select id="algorithmSelect">
+                                <option value="fcfs">First Come First Serve (FCFS)</option>
+                                <option value="sjf">Shortest Job First (SJF)</option>
+                                <option value="priority">Priority Scheduling</option>
+                                <option value="rr">Round Robin</option>
+                                <option value="mlfq">Multilevel Feedback Queue</option>
+                            </select>
+                            <div id="quantumContainer" style="display: none;">
+                                <label for="quantum">Time Quantum:</label>
+                                <input type="number" id="quantum" min="1" value="2">
+                            </div>
+                        </div>
+                        <div class="button-group">
+                            <button id="simulateBtn" class="neon-btn primary">Simulate</button>
+                            <button id="compareBtn" class="neon-btn">Compare All</button>
+                            <button id="clearBtn" class="neon-btn danger">Clear All</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column -->
+                <div class="column">
+                    <!-- Visualization Panel -->
+                    <div class="panel glass-card">
+                        <h2>Gantt Chart</h2>
+                        <div id="ganttChart" class="gantt-container">
+                            <!-- Gantt chart will be rendered here -->
+                            <div class="timeline"></div>
+                            <div id="gantt" class="gantt-bars"></div>
+                            <div id="timeMarkers" class="time-markers"></div>
+                        </div>
+                    </div>
+
+                    <!-- Results Panel -->
+                    <div class="panel glass-card">
+                        <h2>Results</h2>
+                        <div class="stats-container">
+                            <div class="stat-card">
+                                <div class="stat-title">Avg. Waiting Time</div>
+                                <div id="avgWait" class="stat-value">0.00</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-title">Avg. Turnaround Time</div>
+                                <div id="avgTAT" class="stat-value">0.00</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-title">CPU Utilization</div>
+                                <div id="cpuUtil" class="stat-value">0%</div>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table id="resultTable">
+                                <thead>
+                                    <tr>
+                                        <th>PID</th>
+                                        <th>Arrival</th>
+                                        <th>Burst</th>
+                                        <th>Completion</th>
+                                        <th>Turnaround</th>
+                                        <th>Waiting</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Results will be added here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Comparison Panel (Hidden by default) -->
+                    <div id="comparisonPanel" class="panel glass-card" style="display: none;">
+                        <h2>Algorithm Comparison</h2>
+                        <div class="comparison-container">
+                            <canvas id="comparisonChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="floating-cpu">
+        <div class="cpu-icon">
+            <div class="cpu-core"></div>
+        </div>
+    </div>
+
+    <a href="#" class="scroll-top-btn">↑</a>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
